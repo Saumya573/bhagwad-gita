@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Madhav Skill Academy — Bhagavad Gita</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Bhagwa (Sacred Saffron) Palette */
+  --bhagwa:               #D9531E;
+  --bhagwa-hover:         #C24513;
+  --bhagwa-dark:          #A5350B;
+  --bhagwa-light:         #F77038;
+  --bhagwa-soft:          #FFF5EE;
+  --bhagwa-subtle:        rgba(217, 83, 30, 0.08);
+  --gold-accent:          #C98B18;
+  --gold-light:           #F4B84D;
+
+  /* Authentic Liquid Glass Tokens */
+  --glass-bg:             linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.22) 48%, rgba(255,255,255,0.08) 52%, rgba(255,255,255,0.20) 100%);
+  --glass-bg-hover:       linear-gradient(180deg, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.30) 48%, rgba(255,255,255,0.12) 52%, rgba(255,255,255,0.26) 100%);
+  --glass-border-top:     rgba(255, 255, 255, 0.78);
+  --glass-border-bottom:  rgba(255, 255, 255, 0.38);
+  --glass-bevel-highlight:inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.12);
+  --glass-shadow:         0 16px 40px rgba(140, 55, 10, 0.10), 0 4px 14px rgba(217, 83, 30, 0.08);
+  --glass-shadow-hover:   0 24px 55px rgba(217, 83, 30, 0.20), 0 8px 24px rgba(140, 55, 10, 0.10);
+
+  /* Page Backgrounds (Light Orange / Kesari) */
+  --bg-kesari:            #FFEAD2;
+  --bg-kesari-alt:        #FFDFBE;
+  --bg-white:             var(--bg-kesari);
+  --bg-warm-ivory:        var(--bg-kesari-alt);
+
+  /* Typography */
+  --text-main:            #1A120B;
+  --text-body:            #42362E;
+  --text-muted:           #6E5F55;
+  --text-white:           #FFFFFF;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg-kesari);
+  color:var(--text-main);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── AMBIENT LIQUID SAFFRON & GOLD REFRACTION GLOWS ── */
+.ambient-liquid-glow{
+  position:fixed;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(85px);
+  z-index:0;
+  opacity:0.75;
+  animation:liquid-drift 20s ease-in-out infinite alternate;
+}
+.glow-1{
+  top:12%;left:-6%;
+  width:520px;height:520px;
+  background:radial-gradient(circle, rgba(255,140,42,0.28) 0%, rgba(217,83,30,0.14) 50%, transparent 75%);
+}
+.glow-2{
+  top:48%;right:-8%;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(255,188,82,0.30) 0%, rgba(232,130,26,0.14) 50%, transparent 75%);
+  animation-delay:-7s;
+}
+.glow-3{
+  bottom:10%;left:20%;
+  width:540px;height:540px;
+  background:radial-gradient(circle, rgba(255,160,64,0.24) 0%, rgba(217,83,30,0.12) 50%, transparent 75%);
+  animation-delay:-14s;
+}
+@keyframes liquid-drift{
+  0%{transform:translate(0, 0) scale(1)}
+  50%{transform:translate(35px, -45px) scale(1.12)}
+  100%{transform:translate(-30px, 40px) scale(0.96)}
+}
+
+/* ── SUBTLE GLOBAL CANVAS ── */
+#bg-canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ── MAIN CONTENT ── */
+main{position:relative;z-index:2}
+
+/* ══════════════════════════════════════════════════════
+   AUTHENTIC LIQUID GLASS SYSTEM (Apple / VisionOS / Lens UI)
+══════════════════════════════════════════════════════ */
+.glass{
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 26px;
+  border-top: 1.5px solid var(--glass-border-top);
+  border-left: 1.5px solid var(--glass-border-top);
+  border-right: 1px solid var(--glass-border-bottom);
+  border-bottom: 1px solid var(--glass-border-bottom);
+  box-shadow: var(--glass-shadow), var(--glass-bevel-highlight);
+  position: relative;
+  overflow: hidden;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s, border-color .4s, background .4s;
+}
+.glass > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* Curved Liquid Specular Glare Arc on Top Half */
+.glass::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:48%;
+  background:linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.15) 70%, rgba(255,255,255,0) 100%);
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:0;
+}
+
+.glass:hover{
+  background: var(--glass-bg-hover);
+  border-top-color: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--glass-shadow-hover), inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ══════════════════════════════════════════════════════
+   FLOATING LIQUID GLASS NAVIGATION BAR (Pill Lens)
+══════════════════════════════════════════════════════ */
+nav{
+  position:fixed;
+  top:22px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:2.4rem;
+  padding:9px 28px;
+  border-radius:50px;
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.18) 48%,
+    rgba(255, 255, 255, 0.05) 52%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  backdrop-filter:blur(16px) saturate(190%);
+  -webkit-backdrop-filter:blur(16px) saturate(190%);
+  border-top:1.5px solid rgba(255, 255, 255, 0.85);
+  border-left:1.5px solid rgba(255, 255, 255, 0.75);
+  border-right:1px solid rgba(255, 255, 255, 0.4);
+  border-bottom:1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.15),
+    0 16px 40px rgba(0, 0, 0, 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.08);
+  white-space:nowrap;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Curved Liquid Specular Glare Arc on Top Half of Nav */
+nav::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:50%;
+  border-radius:50px 50px 0 0;
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.18) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events:none;
+}
+
+nav:hover{
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.25) 48%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  border-top-color:rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.18),
+    0 20px 50px rgba(217, 83, 30, 0.22),
+    0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.22rem;
+  font-weight:700;
+  color:#1A120B;
+  text-shadow:0 1px 1px rgba(255, 255, 255, 0.7);
+  letter-spacing:.02em;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+}
+.nav-brand-om{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--bhagwa) 0%, #F77038 100%);
+  color:#FFFFFF;
+  font-size:1.15rem;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,0.7), 0 3px 10px rgba(217, 83, 30, 0.4);
+  border:1px solid rgba(255, 255, 255, 0.65);
+}
+.nav-brand span{
+  color:var(--bhagwa);
+  font-weight:600;
+  font-size:1.05rem;
+}
+
+.nav-links{display:flex;align-items:center;gap:1.9rem;list-style:none}
+.nav-links a{
+  color:#2D221A;
+  text-shadow:0 1px 1px rgba(255, 255, 255, 0.65);
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  transition:color .25s ease;
+  position:relative;
+}
+.nav-links a:hover{color:var(--bhagwa)}
+
+/* Liquid Glass Saffron Nav CTA Button */
+.nav-cta-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 22px;
+  border-radius:50px;
+  background:linear-gradient(
+    180deg,
+    rgba(247, 112, 56, 0.96) 0%,
+    rgba(217, 83, 30, 0.92) 50%,
+    rgba(195, 68, 19, 0.96) 100%
+  );
+  backdrop-filter:blur(10px);
+  color:#FFFFFF;
+  font-size:.86rem;
+  font-weight:600;
+  text-decoration:none;
+  border:1px solid rgba(255, 255, 255, 0.55);
+  border-bottom:1px solid rgba(150, 40, 0, 0.5);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 2px 0 rgba(0, 0, 0, 0.3),
+    0 6px 20px rgba(217, 83, 30, 0.45);
+  transition:all .3s ease;
+}
+.nav-cta-btn:hover{
+  transform:translateY(-1px) scale(1.03);
+  box-shadow:
+    inset 0 2px 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 8px 26px rgba(217, 83, 30, 0.6);
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO: PANORAMIC KURUKSHETRA BATTLEFIELD (KESARI FADE)
+══════════════════════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:94vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:155px 6vw 85px;
+  overflow:hidden;
+  background:linear-gradient(to bottom, #241108 0%, var(--bg-kesari) 100%);
+}
+
+/* Widescreen Banner Container */
+.hero-banner-container{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Panoramic Chariot Banner with Ken Burns Drift */
+.hero-banner-img{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 44%;
+  transform:scale(1.03);
+  animation:ken-burns-pan 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes ken-burns-pan{
+  0%{transform:scale(1.03) translate(0, 0)}
+  50%{transform:scale(1.08) translate(-1.2%, -0.6%)}
+  100%{transform:scale(1.05) translate(1%, -0.3%)}
+}
+
+/* Kesari & Bhagwa Gradient Overlays (Smooth Fade-out to Kesari Body) */
+.hero-banner-vignette{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom, rgba(22, 8, 2, 0.42) 0%, rgba(22, 8, 2, 0.14) 28%, transparent 50%),
+    linear-gradient(to bottom, transparent 48%, rgba(255, 234, 210, 0.36) 68%, rgba(255, 234, 210, 0.88) 86%, var(--bg-kesari) 100%),
+    radial-gradient(ellipse 72% 48% at 50% 44%, rgba(20, 8, 2, 0.38) 0%, rgba(20, 8, 2, 0.14) 62%, transparent 100%);
+  pointer-events:none;
+}
+
+/* Soft Divine Golden-Bhagwa Aura over Sri Krishna's Chariot */
+.krishna-divine-aura{
+  position:absolute;
+  left:34%;
+  top:55%;
+  width:420px;
+  height:420px;
+  transform:translate(-50%, -50%);
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255, 225, 110, 0.34) 0%, rgba(217, 83, 30, 0.16) 45%, transparent 75%);
+  filter:blur(24px);
+  animation:divine-aura-pulse 5.5s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes divine-aura-pulse{
+  0%{transform:translate(-50%, -50%) scale(0.95);opacity:0.7}
+  100%{transform:translate(-50%, -50%) scale(1.15);opacity:1}
+}
+
+/* Distant Sky Atmospheric Lightning Flash */
+.kurukshetra-sky-flash{
+  position:absolute;
+  left:50%;
+  top:20%;
+  width:280px;
+  height:180px;
+  transform:translate(-50%, -50%);
+  border-radius:50%;
+  background:radial-gradient(ellipse, rgba(255,240,200,0.34) 0%, rgba(255,190,110,0.14) 50%, transparent 80%);
+  filter:blur(20px);
+  opacity:0;
+  pointer-events:none;
+  animation:distant-lightning 9s ease-in-out infinite;
+}
+@keyframes distant-lightning{
+  0%, 86%, 92%, 100%{opacity:0}
+  88%{opacity:0.65}
+  89%{opacity:0.25}
+  90%{opacity:0.9}
+  91%{opacity:0.2}
+}
+
+/* Canvas for Floating Sunlight Motes & Golden Embers */
+#hero-fx-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+}
+
+/* ══════════════════════════════════════
+   HERO FOREGROUND CONTENT
+══════════════════════════════════════ */
+.hero-content{
+  position:relative;
+  z-index:10;
+  max-width:880px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* Sacred ॐ Liquid Glass Medallion */
+.sacred-om-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.20) 100%
+  );
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1.5px solid rgba(255, 255, 255, 0.9);
+  border-bottom:1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.2),
+    0 10px 30px rgba(217, 83, 30, 0.35);
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;
+  color:var(--bhagwa);
+  margin-bottom:1.2rem;
+  user-select:none;
+  animation:gentle-float 5s ease-in-out infinite;
+}
+@keyframes gentle-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+/* Hero Title (Crisp White with Drop Shadow) */
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.6rem, 5.8vw, 4.4rem);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:0.01em;
+  color:#FFFFFF;
+  margin-bottom:2.4rem;
+  text-shadow:0 3px 20px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9);
+}
+.hero-title span{
+  color:#FFE2B3;
+  text-shadow:0 3px 25px rgba(217, 83, 30, 0.9), 0 1px 4px rgba(0,0,0,0.9);
+}
+
+/* Hero Liquid Glass Action Buttons */
+.hero-cta-group{
+  display:flex;
+  gap:1.2rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.btn-glass{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:15px 34px;
+  border-radius:50px;
+  font-size:.94rem;
+  font-weight:600;
+  text-decoration:none;
+  letter-spacing:.02em;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  cursor:pointer;
+}
+
+/* Primary Liquid Saffron Glass Button */
+.btn-glass.primary{
+  background:linear-gradient(
+    180deg,
+    rgba(247, 112, 56, 0.96) 0%,
+    rgba(217, 83, 30, 0.92) 50%,
+    rgba(185, 60, 15, 0.96) 100%
+  );
+  backdrop-filter:blur(12px);
+  color:#FFFFFF;
+  border:1.5px solid rgba(255, 255, 255, 0.65);
+  border-bottom:1.5px solid rgba(150, 40, 0, 0.5);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.3),
+    0 10px 30px rgba(217, 83, 30, 0.45);
+}
+.btn-glass.primary:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:
+    inset 0 2.5px 1.5px 0 rgba(255, 255, 255, 0.9),
+    0 14px 38px rgba(217, 83, 30, 0.6);
+}
+
+/* Secondary Liquid Crystal Glass Button */
+.btn-glass.secondary{
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  color:#1A120B;
+  border:1.5px solid rgba(255, 255, 255, 0.85);
+  border-bottom:1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 2px 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.14);
+}
+.btn-glass.secondary:hover{
+  background:linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.3) 48%,
+    rgba(255, 255, 255, 0.12) 52%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  color:var(--bhagwa);
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:
+    inset 0 2px 1.5px 0 rgba(255, 255, 255, 1),
+    0 14px 35px rgba(217, 83, 30, 0.22);
+}
+
+/* Scroll Chevron */
+.scroll-hint{
+  position:absolute;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  z-index:10;
+  text-decoration:none;
+}
+.scroll-hint span{
+  font-size:.72rem;
+  letter-spacing:.14em;
+  color:var(--bhagwa);
+  text-transform:uppercase;
+  font-weight:700;
+}
+.scroll-arrow{
+  width:16px;
+  height:16px;
+  border-right:2.5px solid var(--bhagwa);
+  border-bottom:2.5px solid var(--bhagwa);
+  transform:rotate(45deg);
+  animation:bounce-down 1.8s ease-in-out infinite;
+}
+@keyframes bounce-down{
+  0%,100%{transform:rotate(45deg) translateY(0)}
+  50%{transform:rotate(45deg) translateY(6px)}
+}
+
+/* ══════════════════════════════════════
+   WHITE & BHAGWA LIQUID GLASS SECTIONS
+══════════════════════════════════════ */
+section{padding:110px 6vw;position:relative}
+
+.section-tag{
+  display:inline-block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.15rem;
+  font-weight:600;
+  color:var(--bhagwa);
+  margin-bottom:.6rem;
+  letter-spacing:.02em;
+}
+.section-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.1rem, 3.8vw, 3.2rem);
+  font-weight:600;
+  line-height:1.2;
+  color:var(--text-main);
+  margin-bottom:1.3rem;
+}
+.bhagwa-line{
+  width:64px;
+  height:3px;
+  border-radius:3px;
+  background:linear-gradient(90deg, var(--bhagwa), var(--gold-accent));
+  margin-bottom:1.6rem;
+}
+
+/* ABOUT SECTION */
+#about{background:var(--bg-white)}
+.about-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:center;max-width:1120px;margin:0 auto}
+.about-text-body{font-weight:400;line-height:1.85;color:var(--text-body);font-size:1.02rem}
+.about-text-body p+p{margin-top:1.1rem}
+
+.quote-glass{
+  padding:3.2rem;
+  position:relative;
+}
+.quote-glass::before{
+  content:'\201C';
+  position:absolute;
+  top:-8px;
+  left:26px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:6.5rem;
+  color:var(--bhagwa);
+  opacity:.18;
+  line-height:1;
+}
+.quote-glass blockquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  font-style:italic;
+  font-weight:500;
+  color:var(--text-main);
+  line-height:1.65;
+  margin-bottom:1.3rem;
+  padding-top:1rem;
+}
+.quote-glass cite{
+  font-size:.88rem;
+  font-style:normal;
+  font-weight:600;
+  color:var(--bhagwa);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+/* CLASSES / BATCHES SECTION */
+#classes, #batches{background:var(--bg-warm-ivory)}
+.classes-intro{max-width:1120px;margin:0 auto 3.5rem}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1.8rem;
+  max-width:1120px;
+  margin:0 auto;
+  align-items:stretch;
+}
+
+.class-card-glass{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  padding:2.4rem 2rem 2.2rem;
+  position:relative;
+  overflow:hidden;
+}
+.class-card-glass::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:linear-gradient(90deg, transparent, var(--bhagwa), transparent);
+  opacity:0;
+  transition:opacity .35s;
+}
+.class-card-glass:hover::after{opacity:1}
+.card-icon{font-size:2.4rem;margin-bottom:1.2rem;display:block}
+.class-card-glass h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  font-weight:600;
+  color:var(--text-main);
+  margin-bottom:.7rem;
+}
+.class-card-glass p{
+  font-size:.92rem;
+  font-weight:400;
+  color:var(--text-body);
+  line-height:1.7;
+  flex-grow:1;
+  margin-bottom:1.6rem;
+}
+.card-badges-wrap{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  align-items:flex-start;
+  padding-top:1.2rem;
+  border-top:1px solid rgba(217, 83, 30, 0.08);
+  width:100%;
+}
+.card-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:6px 16px;
+  border-radius:20px;
+  font-size:.78rem;
+  font-weight:600;
+  background:var(--bhagwa-soft);
+  border:1px solid rgba(217, 83, 30, 0.28);
+  color:var(--bhagwa-dark);
+  letter-spacing:.03em;
+  white-space:nowrap;
+}
+.card-badge.fee-badge{
+  background:rgba(217, 83, 30, 0.12);
+  border-color:rgba(217, 83, 30, 0.35);
+  color:var(--bhagwa-dark);
+  font-weight:700;
+}
+
+/* STEPS SECTION */
+#how{background:var(--bg-white)}
+.steps-section{max-width:920px;margin:0 auto}
+.steps-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:3rem}
+.step-row-glass{
+  display:flex;
+  align-items:flex-start;
+  gap:1.8rem;
+  padding:2rem 2.4rem;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .35s;
+}
+.step-row-glass:hover{
+  transform:translateX(8px);
+}
+.step-num{
+  flex-shrink:0;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--bhagwa) 0%, var(--bhagwa-dark) 100%);
+  color:var(--text-white);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;
+  font-weight:700;
+  box-shadow:0 4px 15px rgba(217, 83, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.step-body h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:600;
+  color:var(--text-main);
+  margin-bottom:.4rem;
+}
+.step-body p{
+  font-size:.92rem;
+  font-weight:400;
+  color:var(--text-body);
+  line-height:1.7;
+}
+
+/* SCHEDULE SECTION */
+#schedule{background:var(--bg-warm-ivory)}
+.schedule-wrap{max-width:960px;margin:0 auto}
+.schedule-glass{
+  padding:0;
+  overflow:hidden;
+}
+.schedule-row{
+  display:grid;
+  grid-template-columns: 220px 1.4fr 140px 90px 110px;
+  padding:20px 28px;
+  align-items:center;
+  border-bottom:1px solid rgba(217, 83, 30, 0.08);
+  transition:background .25s;
+  gap:1rem;
+}
+.schedule-row:last-child{border-bottom:none}
+.schedule-row:hover{background:rgba(217, 83, 30, 0.06)}
+.schedule-row.header{
+  background:linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 240, 230, 0.4) 100%);
+  border-bottom:1.5px solid rgba(217, 83, 30, 0.22);
+}
+.schedule-row.header span{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--bhagwa-dark);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.schedule-row span, .schedule-row div{
+  font-size:.94rem;
+  font-weight:400;
+  color:var(--text-body);
+}
+.schedule-row .batch-title-col strong{
+  color:var(--text-main);
+  font-weight:600;
+  display:block;
+  font-size:1.02rem;
+}
+.schedule-row .batch-title-col span{
+  font-size:.82rem;
+  color:var(--text-muted);
+}
+.schedule-row .time{
+  color:var(--text-main);
+  font-weight:500;
+}
+.schedule-row .fee-cell{
+  font-weight:700;
+  color:var(--bhagwa-dark);
+  font-size:1.05rem;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 14px;
+  border-radius:20px;
+  font-size:.76rem;
+  font-weight:600;
+}
+.pill-live{
+  background:rgba(217, 83, 30, 0.12);
+  border:1px solid rgba(217, 83, 30, 0.35);
+  color:var(--bhagwa-dark);
+}
+.pill-rec{
+  background:rgba(255, 255, 255, 0.6);
+  border:1px solid rgba(200, 190, 180, 0.6);
+  color:var(--text-muted);
+}
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--bhagwa);
+  animation:blink 1.4s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* JOIN SECTION */
+#join{background:var(--bg-white);text-align:center}
+.join-card-glass{
+  max-width:760px;
+  margin:0 auto;
+  padding:4.8rem 3.8rem;
+  position:relative;
+  overflow:hidden;
+}
+.join-card-glass::before{
+  content:'ॐ';
+  position:absolute;
+  font-family:'Cormorant Garamond',serif;
+  font-size:24rem;
+  color:rgba(217, 83, 30, 0.04);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+  background:none !important;
+  z-index:0;
+}
+.join-card-glass > *{
+  position:relative;
+  z-index:2;
+}
+.join-card-glass .section-heading{
+  max-width:20ch;
+  margin:0 auto 1.1rem;
+  color:var(--text-main) !important;
+}
+.join-sub{
+  font-size:1.05rem;
+  font-weight:400;
+  color:var(--text-body);
+  line-height:1.8;
+  max-width:48ch;
+  margin:0 auto 2.8rem;
+}
+.join-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{
+  position:relative;
+  z-index:2;
+  padding:42px 6vw;
+  border-top:1px solid rgba(217, 83, 30, 0.22);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  background:rgba(255, 223, 190, 0.90);
+  backdrop-filter:blur(20px);
+}
+footer .foot-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  font-weight:600;
+  color:var(--text-main);
+}
+footer .foot-brand span{
+  color:var(--bhagwa);
+}
+footer p{font-size:.85rem;color:var(--text-muted)}
+footer a{color:var(--bhagwa);text-decoration:none;font-weight:500;transition:color .2s}
+footer a:hover{color:var(--bhagwa-hover);text-decoration:underline}
+
+/* REVEAL ANIMATIONS (BI-DIRECTIONAL & REPEATABLE) */
+.reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .65s cubic-bezier(0.16, 1, 0.3, 1), transform .65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change:opacity, transform;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Staggered entrance delays only when entering viewport */
+.cards-grid .class-card-glass.visible:nth-child(1){transition-delay:0.04s}
+.cards-grid .class-card-glass.visible:nth-child(2){transition-delay:0.12s}
+.cards-grid .class-card-glass.visible:nth-child(3){transition-delay:0.20s}
+.cards-grid .class-card-glass.visible:nth-child(4){transition-delay:0.28s}
+
+.steps-list .step-row-glass.visible:nth-child(1){transition-delay:0.04s}
+.steps-list .step-row-glass.visible:nth-child(2){transition-delay:0.12s}
+.steps-list .step-row-glass.visible:nth-child(3){transition-delay:0.20s}
+.steps-list .step-row-glass.visible:nth-child(4){transition-delay:0.28s}
+
+.hero-content .reveal.visible:nth-child(2){transition-delay:0.06s}
+.hero-content .reveal.visible:nth-child(3){transition-delay:0.14s}
+.hero-content .reveal.visible:nth-child(4){transition-delay:0.22s}
+
+/* RESPONSIVE DESIGN */
+@media(max-width:850px){
+  nav{padding:8px 18px;gap:1.2rem;top:14px;width:92vw;justify-content:space-between}
+  .nav-links{display:none}
+  .hero{padding:130px 5vw 70px;min-height:85vh}
+  .hero-banner-img{object-position:34% center}
+  .about-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .schedule-row{
+    grid-template-columns:1fr;
+    gap:.55rem;
+    padding:18px 20px;
+  }
+  .schedule-row.header{display:none}
+  .schedule-row .time{display:block}
+  .join-card-glass{padding:3.2rem 1.8rem}
+  footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  nav{padding:7px 12px;gap:.5rem;width:95vw}
+  .nav-brand{font-size:.92rem;gap:6px}
+  .nav-brand > span:last-child{display:none}
+  .nav-brand-om{width:26px;height:26px;font-size:.95rem}
+  .nav-cta-btn{padding:6px 12px;font-size:.74rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,.hero-banner-img,.sacred-om-badge,.krishna-divine-aura,.kurukshetra-sky-flash,.live-dot,.scroll-arrow{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT LIQUID SAFFRON & GOLD GLOWS (Provides refraction depth for liquid glass) -->
+<div class="ambient-liquid-glow glow-1"></div>
+<div class="ambient-liquid-glow glow-2"></div>
+<div class="ambient-liquid-glow glow-3"></div>
+
+<!-- SUBTLE CANVAS PARTICLES -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══════════════════════════════════════════════════════
+     FLOATING LIQUID GLASS NAVIGATION BAR (Pill Lens)
+══════════════════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-brand-om">ॐ</span>
+    Madhav Skill Academy <span>• Gita</span>
+  </a>
+  
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#batches">Batches</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+
+  <a href="https://wa.me/918200938345?text=Namaste,%20I%20would%20like%20to%20enroll%20in%20the%20upcoming%20Bhagavad%20Gita%201-month%20batch%20at%20Madhav%20Skill%20Academy." target="_blank" rel="noopener" class="nav-cta-btn">Join WhatsApp →</a>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════════
+     HERO: WIDESCREEN KURUKSHETRA BATTLEFIELD (KESARI FADE)
+══════════════════════════════════════════════════════ -->
+<section class="hero" id="heroSection">
+  
+  <!-- Widescreen Panoramic Painting Banner -->
+  <div class="hero-banner-container" id="bannerContainer">
+    <!-- Kurukshetra battlefield at golden hour (Lord Krishna & Arjuna's chariot) -->
+    <img src="assets/kurukshetra-battlefield.jpg" alt="Kurukshetra battlefield at golden hour with Lord Krishna and Arjuna" class="hero-banner-img" id="heroBannerImg" />
+    
+    <!-- Kesari & Bhagwa Gradient Vignette -->
+    <div class="hero-banner-vignette"></div>
+
+    <!-- Soft Golden-Bhagwa Divine Aura over Lord Krishna's Chariot -->
+    <div class="krishna-divine-aura"></div>
+
+    <!-- Distant Sky Lighting Flash in Kurukshetra Clouds -->
+    <div class="kurukshetra-sky-flash"></div>
+
+    <!-- Canvas for Floating Sunlight Motes & Golden Embers -->
+    <canvas id="hero-fx-canvas"></canvas>
+  </div>
+
+  <!-- Hero Foreground Content Layer -->
+  <div class="hero-content">
+    
+    <!-- Sacred ॐ Liquid Glass Medallion -->
+    <div class="sacred-om-badge">ॐ</div>
+
+    <!-- Header in bhagavadgita.com Style -->
+    <h1 class="hero-title reveal">The Bhagavad Gita,<br><span>for every soul</span></h1>
+    
+    <!-- Liquid Glass Action Buttons (Bhagwa Primary + Crystal Glass Secondary) -->
+    <div class="hero-cta-group reveal">
+      <a href="https://wa.me/918200938345?text=Namaste,%20I%20would%20like%20to%20enroll%20in%20the%20upcoming%20Bhagavad%20Gita%201-month%20batch%20at%20Madhav%20Skill%20Academy." target="_blank" rel="noopener" class="btn-glass primary">Join WhatsApp →</a>
+      <a href="#batches" class="btn-glass secondary">Explore batches</a>
+    </div>
+  </div>
+
+  <!-- Scroll Down Chevron -->
+  <a href="#about" class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </a>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="reveal">
+      <span class="section-tag">About the teacher</span>
+      <div class="bhagwa-line"></div>
+      <h2 class="section-heading">Shruti Chhatrara</h2>
+      <div class="about-text-body">
+        <p>Shruti guides seekers through structured 1-month Bhagavad Gita batches — creating an authentic, conversational space where timeless Vedic wisdom speaks directly to modern everyday life.</p>
+        <p>Rather than disjointed single lectures, each batch forms a focused 4-week cohort with 3 to 4 live interactive sessions per week. Every verse is explored in depth with recitation, practical translation, and open discussion.</p>
+        <p>Batches are conducted in Hindi and Gujarati. With an accessible nominal contribution of ₹648 for the full month, learning is open to beginners, families, and lifelong students alike.</p>
+      </div>
+    </div>
+    
+    <!-- Liquid Glass Quote Card -->
+    <div class="glass quote-glass reveal">
+      <blockquote>"Let the Gita be a living companion, not an abstract book. When you walk with it for a month, it transforms your everyday perception."</blockquote>
+      <cite>— Shruti Chhatrara</cite>
+    </div>
+  </div>
+</section>
+
+<!-- BATCHES SECTION -->
+<a id="classes"></a>
+<section id="batches">
+  <div class="classes-intro reveal">
+    <span class="section-tag">Structured Learning</span>
+    <div class="bhagwa-line"></div>
+    <h2 class="section-heading">Upcoming 1-Month Batches</h2>
+    <p style="color:var(--text-body);font-size:1.02rem;max-width:56ch;margin:.6rem auto 0;line-height:1.7">Each batch runs for 1 month with 3 to 4 live interactive sessions every week (~12–16 sessions). Nominal batch entry fee: ₹648.</p>
+  </div>
+  
+  <div class="cards-grid">
+    <!-- Liquid Glass Batch Cards with 3D Tilt -->
+    <div class="glass class-card-glass reveal">
+      <span class="card-icon">🧒</span>
+      <h3>Children's Gita Batch</h3>
+      <p>Inspiring stories, easy Sanskrit shlokas, and core moral values that build strong character. Playful, engaging, and welcoming.</p>
+      <div class="card-badges-wrap">
+        <span class="card-badge">Ages 6 – 14</span>
+        <span class="card-badge fee-badge">3–4 Sess/Wk • ₹648</span>
+      </div>
+    </div>
+    
+    <div class="glass class-card-glass reveal">
+      <span class="card-icon">👨‍👩‍👧</span>
+      <h3>Family & Beginners Batch</h3>
+      <p>Learn together as a household. Perfect for parents and youths seeking grounded guidance on focus, relationships, and inner calm.</p>
+      <div class="card-badges-wrap">
+        <span class="card-badge">All ages</span>
+        <span class="card-badge fee-badge">3–4 Sess/Wk • ₹648</span>
+      </div>
+    </div>
+    
+    <div class="glass class-card-glass reveal">
+      <span class="card-icon">📖</span>
+      <h3>Shloka Deep Dive Batch</h3>
+      <p>Word-by-word Sanskrit pronunciation, grammatical nuances, and deep philosophical insights into Arjuna's dilemmas and Krishna's replies.</p>
+      <div class="card-badges-wrap">
+        <span class="card-badge">Teens & Adults</span>
+        <span class="card-badge fee-badge">3–4 Sess/Wk • ₹648</span>
+      </div>
+    </div>
+    
+    <div class="glass class-card-glass reveal">
+      <span class="card-icon">🧘</span>
+      <h3>Karma & Bhakti Yoga Batch</h3>
+      <p>Focused contemplation on Chapters 2, 3, and 12. Understanding selfless duty, emotional balance, and devotion in modern work life.</p>
+      <div class="card-badges-wrap">
+        <span class="card-badge">1-Month Cohort</span>
+        <span class="card-badge fee-badge">3–4 Sess/Wk • ₹648</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BEGIN SECTION -->
+<section id="how">
+  <div class="steps-section reveal">
+    <span class="section-tag">Enrollment steps</span>
+    <div class="bhagwa-line"></div>
+    <h2 class="section-heading">How to join a batch</h2>
+    
+    <div class="steps-list">
+      <!-- Liquid Glass Step Rows with Hover Slide & Tilt -->
+      <div class="glass step-row-glass reveal">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Connect on WhatsApp</h4>
+          <p>Click "Join WhatsApp" to message Shruti ji directly. Inquire about upcoming batch start dates and timings.</p>
+        </div>
+      </div>
+      
+      <div class="glass step-row-glass reveal">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Select Your 1-Month Batch</h4>
+          <p>Pick the batch that fits your schedule — each runs for 1 month with 3 to 4 live interactive sessions per week.</p>
+        </div>
+      </div>
+      
+      <div class="glass step-row-glass reveal">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Nominal Batch Fee (₹648)</h4>
+          <p>A modest contribution of ₹648 covers the complete 1-month batch (12 to 16 live sessions, with digital notes shared directly in the batch's WhatsApp group &amp; community).</p>
+        </div>
+      </div>
+      
+      <div class="glass step-row-glass reveal">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Begin Your Journey</h4>
+          <p>Get added to the private batch cohort, receive live video meeting links, and start learning with like-minded seekers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE SECTION -->
+<section id="schedule">
+  <div class="schedule-wrap">
+    <div class="reveal">
+      <span class="section-tag">Batch timetable</span>
+      <div class="bhagwa-line"></div>
+      <h2 class="section-heading">Current & Upcoming Batches</h2>
+      <p style="color:var(--text-muted);font-size:.95rem;margin-top:.4rem">Each batch meets 3 to 4 times a week for 1 month (~12 to 16 live interactive sessions). Fee: ₹648 / month.</p>
+    </div>
+    
+    <!-- Liquid Glass Schedule Card -->
+    <div class="glass schedule-glass reveal" style="margin-top:2.2rem">
+      <div class="schedule-row header">
+        <span>Batch Name</span>
+        <span>Weekly Schedule</span>
+        <span>Duration</span>
+        <span>Batch Fee</span>
+        <span>Status</span>
+      </div>
+      
+      <div class="schedule-row">
+        <div class="batch-title-col">
+          <strong>Children's Gita Batch</strong>
+          <span>Ages 6 to 14 • Stories & Shlokas</span>
+        </div>
+        <span class="time">Mon, Wed, Fri, Sat • 6:30 PM IST</span>
+        <span>1 Month (14–16 sess)</span>
+        <span class="fee-cell">₹648</span>
+        <span><span class="pill pill-live"><span class="live-dot"></span>Enrolling</span></span>
+      </div>
+      
+      <div class="schedule-row">
+        <div class="batch-title-col">
+          <strong>Family & Beginners Batch</strong>
+          <span>All ages • Foundational Wisdom</span>
+        </div>
+        <span class="time">Tue, Thu, Sat, Sun • 7:30 PM IST</span>
+        <span>1 Month (14–16 sess)</span>
+        <span class="fee-cell">₹648</span>
+        <span><span class="pill pill-live"><span class="live-dot"></span>Enrolling</span></span>
+      </div>
+      
+      <div class="schedule-row">
+        <div class="batch-title-col">
+          <strong>Shloka Deep Dive Batch</strong>
+          <span>Teens & Adults • Sanskrit & Meaning</span>
+        </div>
+        <span class="time">Mon, Wed, Fri • 8:00 PM IST</span>
+        <span>1 Month (12–14 sess)</span>
+        <span class="fee-cell">₹648</span>
+        <span><span class="pill pill-live"><span class="live-dot"></span>Enrolling</span></span>
+      </div>
+      
+      <div class="schedule-row">
+        <div class="batch-title-col">
+          <strong>Karma & Bhakti Yoga Batch</strong>
+          <span>Philosophy in Action & Devotion</span>
+        </div>
+        <span class="time">Tue, Thu, Sun • 8:15 PM IST</span>
+        <span>1 Month (12 sess)</span>
+        <span class="fee-cell">₹648</span>
+        <span><span class="pill pill-live"><span class="live-dot"></span>Upcoming</span></span>
+      </div>
+    </div>
+    
+    <div class="glass reveal" style="margin-top:1.4rem;padding:16px 22px;border-radius:16px;display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--text-body)">
+      <span style="font-size:1.3rem">ℹ️</span>
+      <span>Need alternative timings or weekend-only slots? Shruti ji organizes flexible batch timings upon WhatsApp request.</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN SECTION -->
+<section id="join">
+  <!-- Large Liquid Glass Call-to-Action Card -->
+  <div class="glass join-card-glass reveal">
+    <span class="section-tag">Enrollment Open</span>
+    <div class="bhagwa-line" style="margin:.6rem auto 1.4rem"></div>
+    <h2 class="section-heading">Reserve your seat in the next batch</h2>
+    <p class="join-sub">Batches run for 1 month with 3 to 4 live interactive sessions per week. A nominal contribution of ₹648 gives you complete access to the month's sessions, shloka guides, and discussion circles.</p>
+    
+    <div class="join-btns">
+      <a href="https://wa.me/918200938345?text=Namaste,%20I%20would%20like%20to%20enroll%20in%20the%20upcoming%20Bhagavad%20Gita%201-month%20batch%20at%20Madhav%20Skill%20Academy." class="btn-glass primary" target="_blank" rel="noopener">Join WhatsApp</a>
+      <a href="mailto:shrutichhatrara@gmail.com" class="btn-glass secondary">Email Shruti ji</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-brand">Madhav Skill Academy <span>— Bhagavad Gita Batches</span></span>
+  <p>Teacher: Shruti Chhatrara &nbsp;|&nbsp; <a href="https://wa.me/918200938345?text=Namaste,%20I%20would%20like%20to%20inquire%20about%20Madhav%20Skill%20Academy%20batches" target="_blank" rel="noopener">WhatsApp</a> &nbsp;|&nbsp; <a href="mailto:shrutichhatrara@gmail.com">shrutichhatrara@gmail.com</a></p>
+</footer>
+
+<script>
+/* ══════════════════════════════════════
+   1. HERO ATMOSPHERIC SUNLIGHT MOTES & EMBERS
+══════════════════════════════════════ */
+const fxCanvas = document.getElementById('hero-fx-canvas');
+const fxCtx    = fxCanvas.getContext('2d');
+let fW, fH;
+
+function resizeFx(){
+  fW = fxCanvas.width  = fxCanvas.offsetWidth;
+  fH = fxCanvas.height = fxCanvas.offsetHeight;
+}
+resizeFx();
+window.addEventListener('resize', resizeFx);
+
+class SunEmber{
+  constructor(){ this.reset(); }
+  reset(){
+    this.x = Math.random() * fW;
+    this.y = fH * 0.5 + Math.random() * (fH * 0.5);
+    this.size = Math.random() * 2.5 + 0.8;
+    this.vx = (Math.random() - 0.4) * 0.45;
+    this.vy = -(Math.random() * 0.5 + 0.25);
+    this.life = 1;
+    this.decay = Math.random() * 0.0035 + 0.0018;
+    this.alpha = Math.random() * 0.7 + 0.3;
+  }
+  update(){
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life -= this.decay;
+    if(this.life <= 0 || this.y < 0) this.reset();
+  }
+  draw(){
+    fxCtx.save();
+    fxCtx.beginPath();
+    fxCtx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+    fxCtx.fillStyle = `rgba(255, 215, 64, ${this.life * this.alpha})`;
+    fxCtx.shadowColor = '#FFA000';
+    fxCtx.shadowBlur = 6;
+    fxCtx.fill();
+    fxCtx.restore();
+  }
+}
+
+const embers = [];
+for(let i=0; i<40; i++) embers.push(new SunEmber());
+
+function fxLoop(){
+  fxCtx.clearRect(0, 0, fW, fH);
+  embers.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(fxLoop);
+}
+fxLoop();
+
+/* ══════════════════════════════════════
+   2. GENTLE MOUSE PARALLAX ON HERO BANNER
+══════════════════════════════════════ */
+const heroSection = document.getElementById('heroSection');
+const heroBannerImg = document.getElementById('heroBannerImg');
+let targetX = 0, targetY = 0;
+let curX = 0, curY = 0;
+
+if(window.matchMedia('(pointer: fine)').matches){
+  heroSection.addEventListener('mousemove', e => {
+    const rect = heroSection.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    targetX = nx * 12;
+    targetY = ny * 8;
+  });
+
+  heroSection.addEventListener('mouseleave', () => {
+    targetX = 0;
+    targetY = 0;
+  });
+
+  function smoothParallax(){
+    curX += (targetX - curX) * 0.05;
+    curY += (targetY - curY) * 0.05;
+    if(heroBannerImg){
+      heroBannerImg.style.transform = `scale(1.05) translate(${curX.toFixed(2)}px, ${curY.toFixed(2)}px)`;
+    }
+    requestAnimationFrame(smoothParallax);
+  }
+  smoothParallax();
+}
+
+/* ══════════════════════════════════════
+   3. LIQUID GLASS 3D TILT & SPECULAR INTERACTION
+══════════════════════════════════════ */
+document.querySelectorAll('.glass').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateZ(5px)`;
+    card.style.transition = 'transform .08s ease';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)';
+  });
+});
+
+/* ══════════════════════════════════════
+   4. REPEATABLE BI-DIRECTIONAL REVEAL ON SCROLL
+══════════════════════════════════════ */
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    } else {
+      // Remove visible class when scrolled out of view so it re-triggers smoothly on scroll up or down
+      entry.target.classList.remove('visible');
+    }
+  });
+}, {
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+reveals.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
