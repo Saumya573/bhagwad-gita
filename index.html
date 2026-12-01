@@ -939,8 +939,11 @@ footer a:hover{color:var(--bhagwa-hover);text-decoration:underline}
 
 /* RESPONSIVE DESIGN */
 @media(max-width:850px){
-  nav{padding:8px 18px;gap:1.2rem;top:14px;width:92vw;justify-content:space-between}
+  nav{padding:7px 14px;gap:10px;top:14px;width:min(94vw, 560px);max-width:calc(100vw - 16px);justify-content:space-between}
   .nav-links{display:none}
+  .nav-brand{min-width:0;font-size:clamp(.92rem, 3.8vw, 1.12rem);gap:7px}
+  .nav-brand-om{flex-shrink:0;width:28px;height:28px;font-size:1rem}
+  .nav-cta-btn{flex-shrink:0;padding:7px 14px;font-size:clamp(.74rem, 3.1vw, .84rem)}
   .hero{padding:130px 5vw 70px;min-height:85vh}
   .hero-banner-img{object-position:34% center}
   .about-wrap{grid-template-columns:1fr;gap:2.5rem}
@@ -954,12 +957,14 @@ footer a:hover{color:var(--bhagwa-hover);text-decoration:underline}
   .join-card-glass{padding:3.2rem 1.8rem}
   footer{flex-direction:column;text-align:center}
 }
-@media(max-width:480px){
-  nav{padding:7px 12px;gap:.5rem;width:95vw}
-  .nav-brand{font-size:.92rem;gap:6px}
+@media(max-width:640px){
   .nav-brand > span:last-child{display:none}
-  .nav-brand-om{width:26px;height:26px;font-size:.95rem}
-  .nav-cta-btn{padding:6px 12px;font-size:.74rem}
+}
+@media(max-width:400px){
+  nav{padding:6px 10px;gap:6px;width:95vw}
+  .nav-brand{font-size:.86rem;gap:5px}
+  .nav-brand-om{width:24px;height:24px;font-size:.88rem}
+  .nav-cta-btn{padding:6px 11px;font-size:.72rem}
 }
 @media(prefers-reduced-motion:reduce){
   *,.hero-banner-img,.sacred-om-badge,.krishna-divine-aura,.kurukshetra-sky-flash,.live-dot,.scroll-arrow{animation:none!important}
